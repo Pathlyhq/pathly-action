@@ -43,7 +43,7 @@ jobs:
   # Users pin `uses: Pathlyhq/pathly-action@v1` (floating) or `@vX.Y.Z`
   # (immutable). dist/ is committed and checked by CI, so the tag needs no build.
   move-major-tag:
-    needs: release-please
+    needs: [release-please, changelog]
     if: needs.release-please.outputs.release_created == 'true'
     runs-on: ubuntu-latest
     permissions:
@@ -74,3 +74,19 @@ jobs:
           fi
           git tag -f "${major}" "${target}"
           git push -f origin "refs/tags/${major}"
+
+  # A release is not published without its CHANGELOG.md section.
+  changelog:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      TAG: ${{ needs.release-please.outputs.tag_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: bash .github/scripts/check-changelog.sh "$TAG"
