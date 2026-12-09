@@ -6,4 +6,4 @@ When creating the GitHub mirror, set:
 - **Topics**: `pathly`, `monitoring`, `synthetic-monitoring`, `saas`, `devops` (+ language-specific tags)
 - **Description**: Official Pathly integration — https://pathlyhq.com · https://pathlyhq.com/en/developers
 
-Company: Pathly · Author: Simon Raynaud / keyral
+Company: Pathly · Author: Pathly
