@@ -1,6 +1,6 @@
 name: "Setup Pathly"
 description: "Fail a CI job when a Pathly Ping, Flow or Chain check is red. Verify the API token, create or run a check."
-author: "Simon Raynaud / keyral (Pathly)"
+author: "Pathly"
 branding:
   icon: activity
   color: blue

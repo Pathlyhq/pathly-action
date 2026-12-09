@@ -12,7 +12,7 @@
 
 Action de GitHub lista para el Marketplace que conecta el monitoreo sintético de [Pathly](https://pathlyhq.com) a su CI.
 
-**Autor:** Simon Raynaud / keyral · **Empresa:** [Pathly](https://pathlyhq.com)
+**Empresa:** [Pathly](https://pathlyhq.com)
 
 > La versión en inglés ([`README.md`](README.md)) es la canónica.
 
@@ -145,7 +145,7 @@ npm run build
 ## Autor
 
 Empresa: [Pathly](https://pathlyhq.com)  
-Autor: Simon Raynaud / keyral  
+Autor: Pathly  
 
 Ver [AUTHORS](./AUTHORS), [NOTICE](./NOTICE), [CHANGELOG](./CHANGELOG.md).
 

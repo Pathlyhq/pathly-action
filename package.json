@@ -4,7 +4,9 @@
   "description": "GitHub Action to verify a Pathly API token and manage HTTP scenarios, webhooks, and SLA targets from CI",
   "license": "Apache-2.0",
   "author": {
-    "name": "Simon Raynaud / keyral"
+    "name": "Pathly",
+    "email": "devs@pathlyhq.com",
+    "url": "https://pathlyhq.com"
   },
   "contributors": [
     "Pathly <devs@pathlyhq.com>"

@@ -16,7 +16,7 @@ Action GitHub prête marketplace pour brancher le monitoring synthétique [Pathl
 
 > La version anglaise ([`README.md`](README.md)) fait référence.
 
-**Auteur :** Simon Raynaud / keyral · **Société :** [Pathly](https://pathlyhq.com)
+**Société :** [Pathly](https://pathlyhq.com)
 
 ## Rôle
 
@@ -147,7 +147,7 @@ npm run build
 ## Auteur
 
 Société : [Pathly](https://pathlyhq.com)  
-Auteur : Simon Raynaud / keyral  
+Auteur : Pathly  
 
 Voir [AUTHORS](./AUTHORS), [NOTICE](./NOTICE), [CHANGELOG](./CHANGELOG.md).
 

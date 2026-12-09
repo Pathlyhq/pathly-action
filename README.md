@@ -18,7 +18,7 @@ Marketplace-ready GitHub Action to wire [Pathly](https://pathlyhq.com/en?utm_sou
 
 > English is the default / canonical documentation language.
 
-**Author:** Simon Raynaud / keyral · **Company:** [Pathly](https://pathlyhq.com/en?utm_source=github&utm_medium=readme&utm_campaign=pathly-action)
+**Company:** [Pathly](https://pathlyhq.com/en?utm_source=github&utm_medium=readme&utm_campaign=pathly-action)
 
 ## What it does
 
@@ -161,7 +161,7 @@ npm run build
 ## Author
 
 Company: [Pathly](https://pathlyhq.com/en?utm_source=github&utm_medium=readme&utm_campaign=pathly-action)  
-Author: Simon Raynaud / keyral  
+Author: Pathly  
 
 See [AUTHORS](./AUTHORS), [NOTICE](./NOTICE), [CHANGELOG](./CHANGELOG.md).
 
