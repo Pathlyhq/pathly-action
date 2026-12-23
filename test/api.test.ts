@@ -249,6 +249,22 @@ describe("runs", () => {
     expect(headers["idempotency-key"]).toBeUndefined();
   });
 
+  it("signalDeployed posts source ci to the site, without Idempotency-Key", async () => {
+    const { client, calls } = clientWith([
+      { status: 202, body: { id: "d1", status: "pending", scenarios: 3, reused: false } },
+      { status: 202, body: { id: "d2", status: "pending", scenarios: 1, reused: true } },
+    ]);
+    expect((await client.signalDeployed(" shop.example ")).scenarios).toBe(3);
+    expect(calls[0].url).toBe("https://api.test.pathlyhq.com/v1/sites/shop.example/deployed");
+    expect(calls[0].init.method).toBe("POST");
+    expect(JSON.parse(String(calls[0].init.body))).toEqual({ source: "ci" });
+    const headers = calls[0].init.headers as Record<string, string>;
+    expect(headers["idempotency-key"]).toBeUndefined();
+    await client.signalDeployed("*", "api");
+    expect(JSON.parse(String(calls[1].init.body))).toEqual({ source: "api" });
+    await expect(client.signalDeployed(" ")).rejects.toThrow(/site is required/);
+  });
+
   it("runScenario rejects an empty id", async () => {
     const { client } = clientWith([]);
     await expect(client.runScenario("  ")).rejects.toThrow(/scenario_id is required/);

@@ -223,6 +223,21 @@ var PathlyClient = class {
       { idempotent: false }
     );
   }
+  /**
+   * Signale une mise en ligne : Pathly rejoue les scénarios actifs du site et
+   * classe chacun (identique, changement voulu, régression). `site` : domaine,
+   * identifiant d'Espace ou `*`. Un signal déjà en attente est réutilisé.
+   */
+  async signalDeployed(site, source = "ci") {
+    const s = site.trim();
+    if (!s) throw new Error("site is required");
+    return await this.request(
+      "POST",
+      `/v1/sites/${encodeURIComponent(s)}/deployed`,
+      { source },
+      { idempotent: false }
+    );
+  }
   async getRun(runId) {
     const id = runId.trim();
     if (!id) throw new Error("run id is required");
@@ -296,7 +311,8 @@ function parseOperation(raw) {
     "upsert-sla",
     "assert-scenario",
     "run-scenario",
-    "run-and-wait"
+    "run-and-wait",
+    "deployed"
   ];
   if (!allowed.includes(op)) {
     throw new Error(`Unknown operation "${raw}". Allowed: ${allowed.join(", ")}`);
@@ -333,4 +349,4 @@ export {
   parseOperation,
   parseJsonInput
 };
-//# sourceMappingURL=chunk-S6ZAVKKJ.js.map
+//# sourceMappingURL=chunk-EYSLYBI7.js.map

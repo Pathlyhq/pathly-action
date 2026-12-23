@@ -7,7 +7,7 @@ import {
   parseJsonInput,
   parseOperation,
   parseTimeoutSec
-} from "./chunk-S6ZAVKKJ.js";
+} from "./chunk-EYSLYBI7.js";
 
 // src/main.ts
 import { appendFileSync } from "fs";
@@ -51,7 +51,8 @@ function readInputsFromEnv() {
     webhookJson: getInput("webhook_json") || void 0,
     slaJson: getInput("sla_json") || void 0,
     scenarioId: getInput("scenario_id") || void 0,
-    timeoutSec: getInput("timeout_sec") || void 0
+    timeoutSec: getInput("timeout_sec") || void 0,
+    site: getInput("site") || void 0
   };
 }
 async function runAction(inputs, fetchImpl) {
@@ -138,6 +139,15 @@ async function runAction(inputs, fetchImpl) {
         `Scenario ${scenarioId} lastStatus=${status || "null"} (expected ok)`
       );
     }
+    return;
+  }
+  if (op === "deployed") {
+    const site = (inputs.site ?? "").trim();
+    if (!site) throw new Error('Input "site" is required for deployed');
+    const signal = await client.signalDeployed(site, "ci");
+    setOutput("deploy_id", String(signal.id ?? ""));
+    setOutput("deploy_status", String(signal.status ?? ""));
+    console.log(`Pathly replays ${String(signal.scenarios ?? 0)} scenario(s) of ${site}.`);
     return;
   }
   if (op === "run-scenario" || op === "run-and-wait") {

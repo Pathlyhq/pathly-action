@@ -50,6 +50,7 @@ export type ActionInputs = {
   slaJson?: string;
   scenarioId?: string;
   timeoutSec?: string;
+  site?: string;
 };
 
 /** Écrit une commande de workflow (`::add-mask::`, `::warning::`) sur la sortie standard. */
@@ -70,6 +71,7 @@ export function readInputsFromEnv(): ActionInputs {
     slaJson: getInput("sla_json") || undefined,
     scenarioId: getInput("scenario_id") || undefined,
     timeoutSec: getInput("timeout_sec") || undefined,
+    site: getInput("site") || undefined,
   };
 }
 
@@ -168,6 +170,16 @@ export async function runAction(inputs: ActionInputs, fetchImpl?: typeof fetch):
         `Scenario ${scenarioId} lastStatus=${status || "null"} (expected ok)`,
       );
     }
+    return;
+  }
+
+  if (op === "deployed") {
+    const site = (inputs.site ?? "").trim();
+    if (!site) throw new Error('Input "site" is required for deployed');
+    const signal = await client.signalDeployed(site, "ci");
+    setOutput("deploy_id", String(signal.id ?? ""));
+    setOutput("deploy_status", String(signal.status ?? ""));
+    console.log(`Pathly replays ${String(signal.scenarios ?? 0)} scenario(s) of ${site}.`);
     return;
   }
 
