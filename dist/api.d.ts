@@ -143,6 +143,12 @@ declare class PathlyClient {
      * Réponse : `{ ok, queued, jobId }`. Le `jobId` n'est pas l'id du run.
      */
     runScenario(scenarioId: string): Promise<JsonObject>;
+    /**
+     * Signale une mise en ligne : Pathly rejoue les scénarios actifs du site et
+     * classe chacun (identique, changement voulu, régression). `site` : domaine,
+     * identifiant d'Espace ou `*`. Un signal déjà en attente est réutilisé.
+     */
+    signalDeployed(site: string, source?: "ci" | "api"): Promise<JsonObject>;
     getRun(runId: string): Promise<RunRecord>;
     listRuns(query?: {
         scenarioId?: string;
@@ -159,7 +165,7 @@ declare class PathlyClient {
      */
     runAndWait(scenarioId: string, options?: RunWaitOptions): Promise<RunRecord>;
 }
-type Operation = "ping" | "create-scenario" | "ensure-scenario" | "list-scenarios" | "create-webhook" | "upsert-sla" | "assert-scenario" | "run-scenario" | "run-and-wait";
+type Operation = "ping" | "create-scenario" | "ensure-scenario" | "list-scenarios" | "create-webhook" | "upsert-sla" | "assert-scenario" | "run-scenario" | "run-and-wait" | "deployed";
 declare function parseOperation(raw: string): Operation;
 declare function parseJsonInput(raw: string | undefined, label: string): JsonObject | undefined;
 

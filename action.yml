@@ -18,7 +18,8 @@ inputs:
   operation:
     description: >-
       One of ping | create-scenario | ensure-scenario | list-scenarios |
-      create-webhook | upsert-sla | assert-scenario | run-scenario | run-and-wait
+      create-webhook | upsert-sla | assert-scenario | run-scenario | run-and-wait |
+      deployed
     required: false
     default: "ping"
   scenario_json:
@@ -33,12 +34,21 @@ inputs:
   scenario_id:
     description: Scenario UUID for assert-scenario / run-scenario / run-and-wait
     required: false
+  site:
+    description: >-
+      Site for deployed (host name, space id or *). Pathly replays the active
+      scenarios of the site after your deployment
+    required: false
   timeout_sec:
     description: How long to wait for a terminal run status (default 120)
     required: false
     default: "120"
 
 outputs:
+  deploy_id:
+    description: Deployment signal id after deployed
+  deploy_status:
+    description: Status of the deployment signal after deployed (pending, then classified by Pathly)
   ok:
     description: >-
       true when ping succeeds, when assert-scenario reads a last status ok, or

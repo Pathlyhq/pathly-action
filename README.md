@@ -93,23 +93,38 @@ pathly:
 
 `assert-scenario` reads the scenario (`GET /v1/scenarios/{id}`) and fails the job when its last status is not `ok`. It starts no run, so it uses none of your plan's runs, and the key only needs scope `scenarios:read`. `run-scenario` starts a new run and waits for its result: use it after a deploy, when you need a result for the version you just shipped.
 
+After a deployment, ask Pathly to replay every active scenario of the site and classify each one (identical, intended change, regression):
+
+```yaml
+- name: Tell Pathly we deployed
+  uses: pathlyhq/pathly-action@v1
+  with:
+    api_token: ${{ secrets.PATHLY_API_TOKEN }}
+    operation: deployed
+    site: shop.example
+```
+
+The key needs scope `runs:trigger`. The step does not wait for the result. A signal already pending for the site is reused.
+
 ## Inputs
 
 | Input | Required | Default | Description |
 |-------|----------|---------|-------------|
 | `api_token` | yes | — | Pathly API token (`sp_…`). Store in GitHub Secrets. |
 | `api_url` | no | `https://api.pathlyhq.com` | API base URL |
-| `operation` | no | `ping` | `ping` \| `create-scenario` \| `ensure-scenario` \| `list-scenarios` \| `create-webhook` \| `upsert-sla` \| `assert-scenario` \| `run-scenario` \| `run-and-wait` |
+| `operation` | no | `ping` | `ping` \| `create-scenario` \| `ensure-scenario` \| `list-scenarios` \| `create-webhook` \| `upsert-sla` \| `assert-scenario` \| `run-scenario` \| `run-and-wait` \| `deployed` |
 | `scenario_json` | for scenario ops | — | JSON with at least `name` and `url` |
 | `webhook_json` | for webhook | — | JSON with `url` and `events` |
 | `sla_json` | for SLA | — | JSON with `objectivePct` and `windowDays` |
 | `scenario_id` | for `assert-scenario`, `run-scenario`, `run-and-wait` | — | Scenario UUID to assert or to trigger |
+| `site` | for `deployed` | — | Host name, space id or `*` |
 | `timeout_sec` | no | `120` | Seconds to wait for a terminal run (`ok` / `fail` / `error`) |
 
 ## Outputs
 
 | Output | When |
 |--------|------|
+| `deploy_id`, `deploy_status` | `deployed` |
 | `ok`, `plan_id` | `ping` |
 | `scenario_id`, `created` | scenario ops |
 | `count`, `scenarios_json` | `list-scenarios` |

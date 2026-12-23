@@ -79,23 +79,38 @@ pathly:
 
 Exemple complet : [`examples/workflow.yml`](./examples/workflow.yml).
 
+Après une mise en ligne, Pathly rejoue tous les scénarios actifs du site et classe chacun (identique, changement voulu, régression) :
+
+```yaml
+- name: Tell Pathly we deployed
+  uses: pathlyhq/pathly-action@v1
+  with:
+    api_token: ${{ secrets.PATHLY_API_TOKEN }}
+    operation: deployed
+    site: shop.example
+```
+
+La clé demande la portée `runs:trigger`. L’étape n’attend pas le résultat. Un signal déjà en attente pour le site est réutilisé.
+
 ## Entrées
 
 | Entrée | Obligatoire | Défaut | Description |
 |--------|-------------|--------|-------------|
 | `api_token` | oui | — | Jeton Pathly (`sp_…`). À stocker dans les Secrets GitHub. |
 | `api_url` | non | `https://api.pathlyhq.com` | Base de l’API |
-| `operation` | non | `ping` | `ping` \| `create-scenario` \| `ensure-scenario` \| `list-scenarios` \| `create-webhook` \| `upsert-sla` \| `assert-scenario` \| `run-scenario` \| `run-and-wait` |
+| `operation` | non | `ping` | `ping` \| `create-scenario` \| `ensure-scenario` \| `list-scenarios` \| `create-webhook` \| `upsert-sla` \| `assert-scenario` \| `run-scenario` \| `run-and-wait` \| `deployed` |
 | `scenario_json` | scénarios | — | JSON avec au moins `name` et `url` |
 | `webhook_json` | webhook | — | JSON avec `url` et `events` |
 | `sla_json` | SLA | — | JSON avec `objectivePct` et `windowDays` |
 | `scenario_id` | `assert-scenario`, `run-scenario`, `run-and-wait` | — | UUID du scénario à vérifier ou à lancer |
+| `site` | pour `deployed` | — | Nom d’hôte, identifiant d’Espace ou `*` |
 | `timeout_sec` | non | `120` | Délai d’attente d’un statut terminal (`ok` / `fail` / `error`) |
 
 ## Sorties
 
 | Sortie | Quand |
 |--------|-------|
+| `deploy_id`, `deploy_status` | `deployed` |
 | `ok`, `plan_id` | `ping` |
 | `scenario_id`, `created` | opérations scénario |
 | `count`, `scenarios_json` | `list-scenarios` |

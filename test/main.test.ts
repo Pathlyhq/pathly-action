@@ -46,6 +46,16 @@ describe("action entry: log safety", () => {
     ).toBe(true);
   });
 
+  it("deployed signals the site once and requires the site input", async () => {
+    const fetchImpl = jsonFetch({ id: "d1", status: "pending", scenarios: 2 });
+    const base = { apiToken: TOKEN, apiUrl: "https://api.pathlyhq.com", operation: "deployed" };
+    await runAction({ ...base, site: "shop.example" }, fetchImpl);
+    expect(written).toContain("pathly-output deploy_id=d1\n");
+    expect(written).toContain("pathly-output deploy_status=pending\n");
+    await expect(runAction(base, fetchImpl)).rejects.toThrow(/"site" is required/);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
   it("does not warn for the default API URL", async () => {
     await runAction(
       { apiToken: TOKEN, apiUrl: "https://api.pathlyhq.com", operation: "ping" },

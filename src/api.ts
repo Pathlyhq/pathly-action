@@ -355,6 +355,22 @@ export class PathlyClient {
     )) as JsonObject;
   }
 
+  /**
+   * Signale une mise en ligne : Pathly rejoue les scénarios actifs du site et
+   * classe chacun (identique, changement voulu, régression). `site` : domaine,
+   * identifiant d'Espace ou `*`. Un signal déjà en attente est réutilisé.
+   */
+  async signalDeployed(site: string, source: "ci" | "api" = "ci"): Promise<JsonObject> {
+    const s = site.trim();
+    if (!s) throw new Error("site is required");
+    return (await this.request(
+      "POST",
+      `/v1/sites/${encodeURIComponent(s)}/deployed`,
+      { source },
+      { idempotent: false },
+    )) as JsonObject;
+  }
+
   async getRun(runId: string): Promise<RunRecord> {
     const id = runId.trim();
     if (!id) throw new Error("run id is required");
@@ -438,7 +454,8 @@ export type Operation =
   | "upsert-sla"
   | "assert-scenario"
   | "run-scenario"
-  | "run-and-wait";
+  | "run-and-wait"
+  | "deployed";
 
 export function parseOperation(raw: string): Operation {
   const op = raw.trim().toLowerCase() as Operation;
@@ -452,6 +469,7 @@ export function parseOperation(raw: string): Operation {
     "assert-scenario",
     "run-scenario",
     "run-and-wait",
+    "deployed",
   ];
   if (!allowed.includes(op)) {
     throw new Error(`Unknown operation "${raw}". Allowed: ${allowed.join(", ")}`);

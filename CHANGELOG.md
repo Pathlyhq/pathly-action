@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 - 2026-12-23
+
+- Operation `deployed` with input `site`: tells Pathly you just deployed (`POST /v1/sites/{site}/deployed`, source `ci`). Pathly replays the active scenarios of the site and classifies each one (identical, intended change, regression). Outputs `deploy_id` and `deploy_status`.
+- `PathlyClient.signalDeployed(site, source)`.
+- The API token and the webhook secret are masked in the logs, and a warning is shown when `api_url` is outside pathlyhq.com.
+- `run_id`, `run_status` and `ok` are written before the job fails.
+
 ## 0.1.4 - 2026-10-12
 
 - Runtime moved from Node.js 20 to Node.js 24 (`runs.using: node24`). GitHub deprecated Node.js 20 on Actions runners and showed a warning on every job. No input or behavior change.
