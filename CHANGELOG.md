@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1](https://github.com/Pathlyhq/pathly-action/compare/v0.2.0...v0.2.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* jeton masqué, dist vérifié en CI, Node 24 et versions immuables ([#6](https://github.com/Pathlyhq/pathly-action/issues/6)) ([9e62d3c](https://github.com/Pathlyhq/pathly-action/commit/9e62d3c30519eb7ac807716f6706da7e85ac799a))
+* write run_id, run_status and ok before the job fails ([#8](https://github.com/Pathlyhq/pathly-action/issues/8)) ([5823feb](https://github.com/Pathlyhq/pathly-action/commit/5823feb152f4e6ece5d2c43c12b10b68a03d82de))
+
 ## 0.2.0 - 2026-12-23
 
 - Operation `deployed` with input `site`: tells Pathly you just deployed (`POST /v1/sites/{site}/deployed`, source `ci`). Pathly replays the active scenarios of the site and classifies each one (identical, intended change, regression). Outputs `deploy_id` and `deploy_status`.
